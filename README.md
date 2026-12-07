@@ -13,7 +13,12 @@ Every figure in the text was verified against public sources on 7 December 2026
 Farside/TFTC for US spot ETF flows; Deribit futures data via godric.io).
 All figures are baked into `main.ts` as constants; the program reads no network,
 no files outside the repo, and no environment values, so it writes the same
-fixed text on every run.
+fixed text on every run. The $52,000 call is a partial recovery from the
+$40,953 low, not a new high: it needs the ETF bleed to stop and the futures
+discount to close, with halving-capped supply limiting the downside. Before
+writing, the program validates the finished text against the gate (1–800
+characters, one headline call, a range bracketing the call, a stated
+confidence) and refuses to write an entry that fails it.
 
 ## Run
 
@@ -21,8 +26,9 @@ fixed text on every run.
 node main.ts
 ```
 
-It creates `/output/` if needed and writes `/output/entry.txt` (under 800
-characters, ending with the price call).
+It validates the text first — 1–800 characters, one headline call, a range
+bracketing the call, a stated confidence — and only then creates `/output/`
+if needed and writes `/output/entry.txt` (ending with the price call).
 
 Built for make.fun — https://make.fun/r/msc0ap6f
 
